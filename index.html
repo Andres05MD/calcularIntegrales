@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integración Numérica - Cálculo 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.11.0/lib/browser/math.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Integración Numérica</h1>
+            <p class="subtitle">Métodos de aproximación de integrales definidas</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="form-group">
+                    <label for="method">Método de Integración:</label>
+                    <select id="method" class="form-control">
+                        <option value="trapecio">Regla del Trapecio</option>
+                        <option value="trapecio-compuesta">Regla del Trapecio Compuesta</option>
+                        <option value="simpson">Regla de Simpson</option>
+                        <option value="simpson-compuesta">Regla de Simpson Compuesta</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="function">Función f(x):</label>
+                    <input type="text" id="function" class="form-control" 
+                           placeholder="Ej: x^2, sin(x), exp(x), x^3 + 2*x - 1" 
+                           value="x^2">
+                    <small class="help-text">Usa operadores: +, -, *, /, ^, sin, cos, tan, exp, log, sqrt</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="a">Límite inferior(a):</label>
+                        <input type="number" id="a" class="form-control" value="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="b">Límite superior(b):</label>
+                        <input type="number" id="b" class="form-control" value="2" step="any">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="n">Número de subintervalos (n):</label>
+                    <input type="number" id="n" class="form-control" value="10" min="1" step="1">
+                    <small class="help-text">Para Simpson compuesta, n debe ser par</small>
+                </div>
+
+                <button id="calculate" class="btn-primary">Calcular Integral</button>
+
+                <div id="result" class="result-box"></div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="integralChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="integration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
